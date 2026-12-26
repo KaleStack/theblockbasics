@@ -1,11 +1,9 @@
-import { Globe, Youtube, ExternalLink } from "lucide-react";
+import { Youtube, ExternalLink } from "lucide-react";
 import { Container } from "./ui/Container";
 import { channelInfo, socials } from "../data/content";
 
 function SocialIcon({ name }: { name: (typeof socials)[number]["name"] }) {
   switch (name) {
-    case "Website":
-      return <Globe size={16} aria-hidden="true" />;
     case "Facebook":
       return (
         <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
@@ -59,7 +57,7 @@ export function Footer() {
               <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
                 Follow us
               </h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
+              <ul className="mt-3 flex flex-wrap items-center gap-2.5">
                 {socials.map((s) => {
                   const isYouTube = s.name === "YouTube";
                   return (
@@ -68,16 +66,15 @@ export function Footer() {
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`${s.name}: ${s.handle}`}
-                        title={s.handle}
+                        aria-label={`${s.name} (${s.handle})`}
+                        title={s.name}
                         className={
                           isYouTube
-                            ? "inline-flex items-center gap-1.5 rounded-full bg-red-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-red-700 cursor-pointer"
-                            : "inline-flex items-center gap-1.5 rounded-full border border-border bg-bg px-3.5 py-2 text-xs font-medium text-text transition hover:border-primary hover:text-primary cursor-pointer"
+                            ? "grid size-10 place-items-center rounded-full bg-red-600 text-white shadow-sm transition hover:bg-red-700 cursor-pointer"
+                            : "grid size-10 place-items-center rounded-full border border-border bg-bg text-text transition hover:border-primary hover:text-primary cursor-pointer"
                         }
                       >
                         <SocialIcon name={s.name} />
-                        <span>{s.name}</span>
                       </a>
                     </li>
                   );
