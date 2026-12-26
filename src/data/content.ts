@@ -272,6 +272,10 @@ export const faqs = [
 ] as const;
 
 export const socials = [
-  { name: "YouTube", handle: "@theblockbasics", url: "https://www.youtube.com/@theblockbasics" },
-  { name: "YouTube Shorts", handle: "@theblockbasics/shorts", url: "https://www.youtube.com/@theblockbasics/shorts" },
+  { name: "Website", handle: "theblockbasics.vercel.app", url: "https://theblockbasics.vercel.app/" },
+  { name: "Facebook", handle: "facebook.com/theblockbasics", url: "https://facebook.com/theblockbasics" },
+  { name: "Instagram", handle: "instagram.com/theblockbasics", url: "https://instagram.com/theblockbasics" },
+  { name: "Pinterest", handle: "pinterest.com/theblockbasics", url: "https://pinterest.com/theblockbasics" },
+  { name: "Threads", handle: "threads.com/theblockbasics", url: "https://threads.com/theblockbasics" },
+  { name: "YouTube", handle: "youtube.com/@theblockbasics", url: "https://youtube.com/@theblockbasics?sub_confirmation=1" },
 ] as const;
