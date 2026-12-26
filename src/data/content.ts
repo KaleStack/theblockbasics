@@ -10,6 +10,7 @@ export interface ShortReel {
   youtubeUrl: string;
   thumbnail: string;
   summary: string;
+  published?: string;
 }
 
 export const channelInfo = {
