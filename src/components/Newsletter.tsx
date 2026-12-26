@@ -4,20 +4,55 @@ import { Container } from "./ui/Container";
 import { Section } from "./ui/Section";
 import { Reveal } from "./ui/Reveal";
 
+const GOOGLE_FORM_ACTION_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdYHkfT74uMPxTmAmGd_gFYsxIgCMJ_nBj3PwcMIQp65YsA-g/formResponse";
+const NAME_ENTRY_ID = "entry.2103031431";
+const EMAIL_ENTRY_ID = "entry.1797853283";
+
 export function Newsletter() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+
+    if (!trimmedName) {
+      setError("Please enter your name.");
+      return;
+    }
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
     if (!valid) {
       setError("Please enter a valid email address.");
       return;
     }
+
     setError("");
-    setDone(true);
+    setSubmitting(true);
+
+    try {
+      const formData = new URLSearchParams();
+      formData.append(NAME_ENTRY_ID, trimmedName);
+      formData.append(EMAIL_ENTRY_ID, trimmedEmail);
+
+      await fetch(GOOGLE_FORM_ACTION_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: formData,
+      });
+
+      setDone(true);
+      setName("");
+      setEmail("");
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -47,34 +82,57 @@ export function Newsletter() {
               <form
                 onSubmit={onSubmit}
                 noValidate
-                className="mx-auto mt-6 flex max-w-md flex-col gap-2 sm:flex-row"
+                className="mx-auto mt-6 flex max-w-lg flex-col gap-3"
               >
-                <label htmlFor="email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  aria-invalid={!!error}
-                  aria-describedby={error ? "email-error" : undefined}
-                  className="w-full rounded-full border border-border bg-bg px-5 py-3 text-sm text-text placeholder:text-muted focus:border-primary"
-                />
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="newsletter-name" className="sr-only">
+                      Your name
+                    </label>
+                    <input
+                      id="newsletter-name"
+                      type="text"
+                      autoComplete="name"
+                      placeholder="Your name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      aria-invalid={!!error && !name.trim()}
+                      aria-describedby={error ? "newsletter-error" : undefined}
+                      disabled={submitting}
+                      className="w-full rounded-full border border-border bg-bg px-5 py-3 text-sm text-text placeholder:text-muted focus:border-primary disabled:opacity-60"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="newsletter-email" className="sr-only">
+                      Email address
+                    </label>
+                    <input
+                      id="newsletter-email"
+                      type="email"
+                      inputMode="email"
+                      autoComplete="email"
+                      placeholder="you@example.com"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      aria-invalid={!!error && !!name.trim()}
+                      aria-describedby={error ? "newsletter-error" : undefined}
+                      disabled={submitting}
+                      className="w-full rounded-full border border-border bg-bg px-5 py-3 text-sm text-text placeholder:text-muted focus:border-primary disabled:opacity-60"
+                    />
+                  </div>
+                </div>
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-full bg-accent px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover"
+                  disabled={submitting}
+                  className="cursor-pointer rounded-full bg-accent px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Subscribe
+                  {submitting ? "Subscribing..." : "Subscribe"}
                 </button>
               </form>
             )}
 
             {error && (
-              <p id="email-error" role="alert" className="mt-3 text-xs text-red-400">
+              <p id="newsletter-error" role="alert" className="mt-3 text-xs text-red-400">
                 {error}
               </p>
             )}
