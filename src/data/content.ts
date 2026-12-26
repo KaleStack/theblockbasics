@@ -272,7 +272,6 @@ export const faqs = [
 ] as const;
 
 export const socials = [
-  { name: "Website", handle: "theblockbasics.vercel.app", url: "https://theblockbasics.vercel.app/" },
   { name: "Facebook", handle: "facebook.com/theblockbasics", url: "https://facebook.com/theblockbasics" },
   { name: "Instagram", handle: "instagram.com/theblockbasics", url: "https://instagram.com/theblockbasics" },
   { name: "Pinterest", handle: "pinterest.com/theblockbasics", url: "https://pinterest.com/theblockbasics" },
