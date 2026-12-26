@@ -35,6 +35,7 @@ Follow **@TheBlockBasics** across all platforms for daily crypto education:
 
 | Platform | Link |
 |----------|------|
+| 🌐 **Website** | [The Block Basics](https://theblockbasics.vercel.app) |
 | 📘 **Facebook** | [facebook.com/theblockbasics](https://facebook.com/theblockbasics) |
 | 📸 **Instagram** | [instagram.com/theblockbasics](https://instagram.com/theblockbasics) |
 | 📌 **Pinterest** | [pinterest.com/theblockbasics](https://pinterest.com/theblockbasics) |
