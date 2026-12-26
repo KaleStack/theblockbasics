@@ -1,0 +1,17 @@
+{
+  "name": "The Block Basics — Crypto Made Simple",
+  "short_name": "The Block Basics",
+  "description": "Daily 60-second crypto lessons explaining Blockchain, Wallets, Mining, Gas Fees, and Web3 in plain English.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "/the-block-basics.jpg",
+      "sizes": "900x900",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
