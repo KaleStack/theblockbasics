@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# After deploying to your final domain, create public/sitemap.xml and uncomment:
-# Sitemap: https://your-domain.com/sitemap.xml
+Sitemap: https://theblockbasics.vercel.app/sitemap.xml

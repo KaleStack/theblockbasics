@@ -11,7 +11,8 @@ export function Footer() {
             <a href="#top" className="flex items-center gap-2.5 font-bold">
               <img
                 src={channelInfo.avatar}
-                alt={channelInfo.name}
+                alt=""
+                aria-hidden="true"
                 className="size-8 rounded-lg border border-border object-cover"
               />
               <span className="text-text font-extrabold">{channelInfo.name}</span>
@@ -24,11 +25,11 @@ export function Footer() {
                 href={channelInfo.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-2 text-xs font-semibold text-red-400 transition hover:bg-red-500/20"
+                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-red-700 cursor-pointer shadow-md"
               >
-                <Youtube size={16} className="text-red-500" />
+                <Youtube size={16} aria-hidden="true" />
                 Visit @theblockbasics on YouTube
-                <ExternalLink size={12} />
+                <ExternalLink size={12} aria-hidden="true" />
               </a>
             </div>
           </div>

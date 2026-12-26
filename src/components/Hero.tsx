@@ -65,9 +65,9 @@ export function Hero() {
                 href={channelInfo.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-6 py-3 text-sm font-semibold text-red-400 transition hover:bg-red-500/20"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3 text-sm font-semibold text-white transition hover:bg-red-700 cursor-pointer shadow-md"
               >
-                <Youtube size={16} className="text-red-500" />
+                <Youtube size={16} aria-hidden="true" />
                 Subscribe on YouTube
                 <ArrowRight size={16} aria-hidden="true" />
               </a>

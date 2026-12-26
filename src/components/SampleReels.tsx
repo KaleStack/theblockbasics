@@ -17,8 +17,8 @@ export function SampleReels() {
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-xs font-semibold text-red-400">
-                  <Youtube size={14} className="text-red-500" />
+                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-semibold text-text">
+                  <Youtube size={14} className="text-red-500" aria-hidden="true" />
                   Live YouTube Shorts Feed
                 </div>
                 {hasNewLiveEpisodes && (
@@ -135,9 +135,10 @@ export function SampleReels() {
                       href={r.youtubeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
+                      aria-label={`Watch ${r.title} on YouTube`}
                       className="inline-flex items-center gap-1 text-muted hover:text-text cursor-pointer"
                     >
-                      YouTube <ExternalLink size={11} />
+                      YouTube <ExternalLink size={11} aria-hidden="true" />
                     </a>
                   </div>
                 </article>

@@ -24,7 +24,8 @@ export function Navbar() {
           <a href="#top" className="flex items-center gap-2.5 font-bold tracking-tight">
             <img
               src={channelInfo.avatar}
-              alt={channelInfo.name}
+              alt=""
+              aria-hidden="true"
               className="size-8 rounded-lg border border-border object-cover"
             />
             <span className="text-text font-extrabold">{channelInfo.name}</span>
