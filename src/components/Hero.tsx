@@ -31,7 +31,7 @@ export function Hero() {
 
             <h1 className="mt-5 text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
               Crypto Made Simple.{" "}
-              <span className="text-accent">
+              <span className="text-primary">
                 One Word at a Time.
               </span>
             </h1>
